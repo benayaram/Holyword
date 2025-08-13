@@ -1,0 +1,231 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F1F1F1">
+
+    <!-- Spinners Row -->
+    <LinearLayout
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="7dp"
+        android:layout_marginBottom="8dp">
+
+        <!-- Spinner Book -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="4dp"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="4dp">
+
+            <Spinner android:id="@+id/spinnerBook"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="10dp"/>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Spinner Chapter -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="4dp"
+            app:cardCornerRadius="8dp"
+
+            app:cardElevation="4dp">
+
+            <Spinner android:id="@+id/spinnerChapter"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="10dp"/>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Spinner Verse -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            app:cardCornerRadius="8dp"
+
+            app:cardElevation="4dp">
+
+            <Spinner android:id="@+id/spinnerVerse"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="10dp"/>
+        </androidx.cardview.widget.CardView>
+    </LinearLayout>
+
+    <!-- RecyclerView Area -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cardRecyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+
+        app:cardCornerRadius="8dp"
+        app:cardElevation="4dp">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerViewVerses"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="10dp"/>
+    </androidx.cardview.widget.CardView>
+
+    <!-- Contextual Action Bar for Multi-verse Selection -->
+    <LinearLayout
+        android:id="@+id/layoutMultiVerseActions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:background="#FFFFFF"
+        android:elevation="8dp"
+        android:padding="12dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center">
+
+        <ImageButton
+            android:id="@+id/btnHighlight"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+            android:background="@android:color/transparent"
+            android:src="@drawable/highlight"
+            android:contentDescription="Highlight"
+                android:padding="4dp"
+                android:scaleType="fitCenter" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Highlight"
+                android:textSize="10sp"
+                android:textColor="#666666"
+                android:layout_marginTop="2dp"
+                android:gravity="center" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_marginStart="4dp">
+
+        <ImageButton
+            android:id="@+id/btnAddNote"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+            android:background="@android:color/transparent"
+            android:src="@drawable/addnotes"
+            android:contentDescription="Add Note"
+                android:padding="4dp"
+                android:scaleType="fitCenter" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Add Note"
+                android:textSize="10sp"
+                android:textColor="#666666"
+                android:layout_marginTop="2dp"
+                android:gravity="center" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_marginStart="4dp">
+
+        <ImageButton
+            android:id="@+id/btnShareText"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+            android:background="@android:color/transparent"
+            android:src="@drawable/sharetext"
+            android:contentDescription="Share as Text"
+                android:padding="4dp"
+                android:scaleType="fitCenter" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Share Text"
+                android:textSize="10sp"
+                android:textColor="#666666"
+                android:layout_marginTop="2dp"
+                android:gravity="center" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_marginStart="4dp">
+
+        <ImageButton
+            android:id="@+id/btnShareImage"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+            android:background="@android:color/transparent"
+            android:src="@drawable/shareimage"
+            android:contentDescription="Share as Image"
+                android:padding="4dp"
+                android:scaleType="fitCenter" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Share Image"
+                android:textSize="10sp"
+                android:textColor="#666666"
+                android:layout_marginTop="2dp"
+                android:gravity="center" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_marginStart="4dp">
+
+        <ImageButton
+            android:id="@+id/btnCopy"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+            android:background="@android:color/transparent"
+            android:src="@drawable/copy"
+            android:contentDescription="Copy"
+                android:padding="4dp"
+                android:scaleType="fitCenter" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Copy"
+                android:textSize="10sp"
+                android:textColor="#666666"
+                android:layout_marginTop="2dp"
+                android:gravity="center" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

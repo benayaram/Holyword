@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bible_navy">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- Welcome Text with Enhanced Styling -->
+        <TextView
+            android:id="@+id/welcome_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="32dp"
+            android:text="Bible Study Tools"
+            android:textAppearance="@style/TextAppearance.HolyWordApp.Headline4"
+            android:textColor="@color/white"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:shadowColor="@color/primary_dark"
+            android:shadowDx="2"
+            android:shadowDy="2"
+            android:shadowRadius="4" />
+
+        <!-- Subtitle -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            android:text="Explore the Word of God with powerful study tools"
+            android:textAppearance="@style/TextAppearance.HolyWordApp.Body1"
+            android:textColor="@color/white"
+            android:gravity="center"
+            android:alpha="0.9" />
+
+        <!-- Grid Layout for Cards -->
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:columnCount="2"
+            android:rowCount="1"
+            android:alignmentMode="alignMargins"
+            android:useDefaultMargins="true">
+
+            <!-- Bible Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/bible_card"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="12dp"
+                app:strokeWidth="2dp"
+                app:strokeColor="@color/primary"
+                android:clickable="true"
+                android:focusable="true"
+                app:rippleColor="@color/primary_light">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_rounded_thumbnail">
+
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="180dp"
+                        android:src="@drawable/bible"
+                        android:contentDescription="Bible"
+                        android:scaleType="centerCrop"
+                        android:background="@drawable/auth_gradient_background" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="24dp"
+                        android:gravity="center"
+                        android:background="@color/white">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Bible"
+                            android:textAppearance="@style/TextAppearance.HolyWordApp.Headline5"
+                            android:textColor="@color/primary"
+                            android:textStyle="bold"
+                            android:gravity="center" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:text="Read and study the complete Holy Bible with verse-by-verse navigation"
+                            android:textAppearance="@style/TextAppearance.HolyWordApp.Body2"
+                            android:textColor="@color/text_secondary"
+                            android:gravity="center"
+                            android:lineSpacingExtra="3dp" />
+
+                        <!-- Action Button -->
+                        <com.google.android.material.button.MaterialButton
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            android:text="Open Bible"
+                            android:textSize="14sp"
+                            app:cornerRadius="25dp"
+                            app:backgroundTint="@color/primary"
+                            android:textColor="@color/white"
+                            android:minWidth="120dp"
+                            android:minHeight="48dp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Cross References Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cross_references_card"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="12dp"
+                app:strokeWidth="2dp"
+                app:strokeColor="@color/primary"
+                android:clickable="true"
+                android:focusable="true"
+                app:rippleColor="@color/primary_light">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_rounded_thumbnail">
+
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="180dp"
+                        android:src="@drawable/powerfulsearch"
+                        android:contentDescription="Cross References"
+                        android:scaleType="centerCrop"
+                        android:background="@drawable/auth_gradient_background" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="24dp"
+                        android:gravity="center"
+                        android:background="@color/white">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Cross References"
+                            android:textAppearance="@style/TextAppearance.HolyWordApp.Headline5"
+                            android:textColor="@color/primary"
+                            android:textStyle="bold"
+                            android:gravity="center" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:text="Find related verses and passages that connect with your study"
+                            android:textAppearance="@style/TextAppearance.HolyWordApp.Body2"
+                            android:textColor="@color/text_secondary"
+                            android:gravity="center"
+                            android:lineSpacingExtra="3dp" />
+
+                        <!-- Action Button -->
+                        <com.google.android.material.button.MaterialButton
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            android:text="Find References"
+                            android:textSize="14sp"
+                            app:cornerRadius="25dp"
+                            app:backgroundTint="@color/primary"
+                            android:textColor="@color/white"
+                            android:minWidth="120dp"
+                            android:minHeight="48dp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </GridLayout>
+
+    </LinearLayout>
+</ScrollView>
