@@ -181,6 +181,27 @@ public class BibleVerseAdapter extends RecyclerView.Adapter<BibleVerseAdapter.Ve
         }
     }
 
+    public void highlightVerseTemporarily(int position) {
+        if (position >= 0 && position < verses.size()) {
+            // Temporarily highlight the verse
+            int oldHighlighted = highlightedPosition;
+            highlightedPosition = position;
+            
+            if (oldHighlighted >= 0) {
+                notifyItemChanged(oldHighlighted);
+            }
+            notifyItemChanged(position);
+            
+            // Remove highlight after 3 seconds
+            new android.os.Handler().postDelayed(() -> {
+                if (highlightedPosition == position) {
+                    highlightedPosition = -1;
+                    notifyItemChanged(position);
+                }
+            }, 3000);
+        }
+    }
+
     @Override
     public int getItemCount() {
         return verses.size();

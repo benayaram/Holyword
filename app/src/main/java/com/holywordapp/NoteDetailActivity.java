@@ -683,11 +683,12 @@ public class NoteDetailActivity extends AppCompatActivity implements VerseRefere
 
     @Override
     public void onVerseReferenceClick(VerseReference reference) {
-        // Navigate to Bible activity to show this verse
+        // Navigate to Bible activity to show this verse with correct language
         Intent intent = new Intent(this, BibleActivity.class);
         intent.putExtra("BOOK_NAME", reference.getBookName());
         intent.putExtra("CHAPTER", reference.getChapter());
         intent.putExtra("VERSE", reference.getVerse());
+        intent.putExtra("IS_ENGLISH_MODE", reference.isEnglishMode()); // Pass language information
         startActivity(intent);
     }
 

@@ -8,4 +8,5 @@
     <item name="bgSpinner" type="id" />
     <item name="btnBgColor" type="id" />
     <item name="btnAlign" type="id" />
+    <item name="layoutCrossReferences" type="id" />
 </resources>

@@ -7,6 +7,7 @@ public class VerseReference {
     private int chapter;
     private int verse;
     private String verseText;
+    private boolean isEnglishMode; // true for English, false for Telugu
 
     public VerseReference() {
     }
@@ -16,6 +17,15 @@ public class VerseReference {
         this.chapter = chapter;
         this.verse = verse;
         this.verseText = verseText;
+        this.isEnglishMode = false; // Default to Telugu
+    }
+
+    public VerseReference(String bookName, int chapter, int verse, String verseText, boolean isEnglishMode) {
+        this.bookName = bookName;
+        this.chapter = chapter;
+        this.verse = verse;
+        this.verseText = verseText;
+        this.isEnglishMode = isEnglishMode;
     }
 
     public long getId() {
@@ -68,5 +78,13 @@ public class VerseReference {
 
     public String getReference() {
         return bookName + " " + chapter + ":" + verse;
+    }
+
+    public boolean isEnglishMode() {
+        return isEnglishMode;
+    }
+
+    public void setEnglishMode(boolean englishMode) {
+        isEnglishMode = englishMode;
     }
 }

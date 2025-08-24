@@ -72,4 +72,49 @@ public class BibleDBHelper extends SQLiteOpenHelper {
         c.close();
         return list;
     }
+    
+    public int getBookId(String bookName) {
+        SQLiteDatabase db = getReadableDatabase();
+        Cursor c = db.rawQuery("SELECT DISTINCT b FROM verse WHERE b = ? LIMIT 1", new String[]{bookName});
+        if (c.moveToFirst()) {
+            // For Telugu database, we need to map book names to numbers
+            // This is a simplified approach - you might need to adjust based on your actual data
+            String[] teluguBooks = {
+                "ఆదికాండము", "నిర్గమకాండము", "లేవీయకాండము", "అరణ్యకాండము", "ద్వితీయోపదేశకాండము",
+                "యెహోషువ", "న్యాయాధిపతులు", "రూతు", "1 సమూయేలు", "2 సమూయేలు",
+                "1 రాజులు", "2 రాజులు", "1 దినవృత్తాంతములు", "2 దినవృత్తాంతములు",
+                "ఎజ్రా", "నెహెమీయా", "ఎస్తేరు", "యోబు", "కీర్తనలు", "సామెతలు",
+                "ప్రసంగి", "పరమగీతము", "యెషయా", "యిర్మీయా", "విలాపవాక్యములు",
+                "యెహేజ్కేలు", "దానియేలు", "హోషేయ", "యోవేలు", "ఆమోసు",
+                "ఒబద్యా", "యోనా", "మీకా", "నహూము", "హబకూకు", "జెఫన్యా",
+                "హగ్గయి", "జెకర్యా", "మలాకీ", "మత్తయి", "మార్కు", "లూకా",
+                "యోహాను", "అపొస్తలుల కార్యములు", "రోమీయులకు", "1 కొరింథీయులకు",
+                "2 కొరింథీయులకు", "గలతీయులకు", "ఎఫెసీయులకు", "ఫిలిప్పీయులకు",
+                "కొలొస్సయులకు", "1 థెస్సలొనీకయులకు", "2 థెస్సలొనీకయులకు",
+                "1 తిమోతికి", "2 తిమోతికి", "తీతుకు", "ఫిలేమోనుకు", "హెబ్రీయులకు",
+                "యాకోబు", "1 పేతురు", "2 పేతురు", "1 యోహాను", "2 యోహాను",
+                "3 యోహాను", "యూదా", "ప్రకటన"
+            };
+            
+            for (int i = 0; i < teluguBooks.length; i++) {
+                if (teluguBooks[i].equals(bookName)) {
+                    c.close();
+                    return i + 1; // Return 1-based book number
+                }
+            }
+        }
+        c.close();
+        return -1;
+    }
+    
+    public List<String> getAllBooks() {
+        List<String> books = new ArrayList<>();
+        SQLiteDatabase db = getReadableDatabase();
+        Cursor c = db.rawQuery("SELECT DISTINCT b FROM verse ORDER BY b", null);
+        while (c.moveToNext()) {
+            books.add(c.getString(0));
+        }
+        c.close();
+        return books;
+    }
 }

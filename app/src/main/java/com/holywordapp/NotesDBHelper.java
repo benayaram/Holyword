@@ -12,7 +12,7 @@ import java.util.List;
 public class NotesDBHelper extends SQLiteOpenHelper {
 
     private static final String DATABASE_NAME = "bible_notes.db";
-    private static final int DATABASE_VERSION = 2;
+    private static final int DATABASE_VERSION = 3;
 
     // Tables
     private static final String TABLE_NOTES = "notes";
@@ -30,6 +30,7 @@ public class NotesDBHelper extends SQLiteOpenHelper {
     private static final String KEY_VERSE_REF_CHAPTER = "chapter";
     private static final String KEY_VERSE_REF_VERSE = "verse";
     private static final String KEY_VERSE_REF_TEXT = "verse_text";
+    private static final String KEY_VERSE_REF_LANGUAGE = "is_english_mode";
 
     // Verse Highlights Table Columns
     private static final String KEY_HIGHLIGHT_ID = "id";
@@ -52,6 +53,7 @@ public class NotesDBHelper extends SQLiteOpenHelper {
                     KEY_VERSE_REF_CHAPTER + " INTEGER NOT NULL, " +
                     KEY_VERSE_REF_VERSE + " INTEGER NOT NULL, " +
                     KEY_VERSE_REF_TEXT + " TEXT NOT NULL, " +
+                    KEY_VERSE_REF_LANGUAGE + " INTEGER DEFAULT 0, " +
                     "FOREIGN KEY(" + KEY_VERSE_REF_NOTE_ID + ") REFERENCES " +
                     TABLE_NOTES + "(" + KEY_NOTE_ID + ") ON DELETE CASCADE);";
 
@@ -76,10 +78,18 @@ public class NotesDBHelper extends SQLiteOpenHelper {
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_VERSE_REFERENCES);
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_NOTES);
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_VERSE_HIGHLIGHTS);
-        onCreate(db);
+        if (oldVersion < 3) {
+            // Add language column to existing table
+            try {
+                db.execSQL("ALTER TABLE " + TABLE_VERSE_REFERENCES + " ADD COLUMN " + KEY_VERSE_REF_LANGUAGE + " INTEGER DEFAULT 0");
+            } catch (Exception e) {
+                // If column already exists, recreate table
+                db.execSQL("DROP TABLE IF EXISTS " + TABLE_VERSE_REFERENCES);
+                db.execSQL("DROP TABLE IF EXISTS " + TABLE_NOTES);
+                db.execSQL("DROP TABLE IF EXISTS " + TABLE_VERSE_HIGHLIGHTS);
+                onCreate(db);
+            }
+        }
     }
 
     @Override
@@ -114,6 +124,7 @@ public class NotesDBHelper extends SQLiteOpenHelper {
         values.put(KEY_VERSE_REF_CHAPTER, reference.getChapter());
         values.put(KEY_VERSE_REF_VERSE, reference.getVerse());
         values.put(KEY_VERSE_REF_TEXT, reference.getVerseText());
+        values.put(KEY_VERSE_REF_LANGUAGE, reference.isEnglishMode() ? 1 : 0);
 
         long id = db.insert(TABLE_VERSE_REFERENCES, null, values);
         reference.setId(id);
@@ -188,6 +199,18 @@ public class NotesDBHelper extends SQLiteOpenHelper {
                 reference.setChapter(c.getInt(c.getColumnIndex(KEY_VERSE_REF_CHAPTER)));
                 reference.setVerse(c.getInt(c.getColumnIndex(KEY_VERSE_REF_VERSE)));
                 reference.setVerseText(c.getString(c.getColumnIndex(KEY_VERSE_REF_TEXT)));
+                
+                // Handle language column (may not exist in old database)
+                try {
+                    int languageColumn = c.getColumnIndex(KEY_VERSE_REF_LANGUAGE);
+                    if (languageColumn >= 0) {
+                        reference.setEnglishMode(c.getInt(languageColumn) == 1);
+                    } else {
+                        reference.setEnglishMode(false); // Default to Telugu for old records
+                    }
+                } catch (Exception e) {
+                    reference.setEnglishMode(false); // Default to Telugu for old records
+                }
 
                 references.add(reference);
             } while (c.moveToNext());

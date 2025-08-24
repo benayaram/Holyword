@@ -191,4 +191,24 @@
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowFullscreen">true</item>
     </style>
+
+    <!-- Bible Activity theme with blue action bar -->
+    <style name="Theme.HolyWordApp.Bible" parent="Theme.AppCompat.Light.DarkActionBar">
+        <item name="colorPrimary">@color/bible_navy</item>
+        <item name="colorPrimaryDark">@color/bible_navy</item>
+        <item name="colorAccent">@color/bible_gold</item>
+        <item name="android:statusBarColor">@color/bible_navy</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="actionBarStyle">@style/Widget.HolyWordApp.ActionBar.Bible</item>
+    </style>
+
+    <!-- Bible Action Bar style -->
+    <style name="Widget.HolyWordApp.ActionBar.Bible" parent="Widget.AppCompat.Light.ActionBar">
+        <item name="background">@color/bible_navy</item>
+        <item name="titleTextColor">@color/white</item>
+        <item name="subtitleTextColor">@color/white</item>
+        <item name="android:textColorPrimary">@color/white</item>
+        <item name="android:textColorSecondary">@color/white</item>
+        <item name="colorControlNormal">@color/white</item>
+    </style>
 </resources>
